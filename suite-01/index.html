@@ -1,4 +1,4 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>유리의 증언 · 카지노 01</title><link rel=icon href="data:,"><style>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>유리의 증언 · 카지노 01 · 다이얼 1.1</title><link rel=icon href="data:,"><style>
 *{box-sizing:border-box;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}body{margin:0;background:#08161b;color:#f5edd7;font:15px/1.55 system-ui;word-break:keep-all;overflow:hidden}canvas,#hud,#panel{position:fixed;inset:0;width:100%;height:100%;touch-action:none}#hud{text-align:center;padding:14px;background:linear-gradient(#061119aa,transparent 25%,transparent 72%,#06111999)}button{background:#142e35f5;color:inherit;border:1px solid #977854;border-radius:8px;padding:8px 13px;font:600 15px system-ui;min-height:44px;min-width:44px;touch-action:manipulation;cursor:pointer}button:hover{border-color:#9efae5}button:active,.on,.gold{background:#ffd391;color:#192b31}button:disabled{opacity:.6}#act{position:absolute;bottom:32px;right:16px;width:118px;height:56px}#joy{position:absolute;bottom:24px;left:24px;border:1px solid #fff7;border-radius:50%;padding:32px;background:#2344}#knob{background:#fff9;border-radius:50%;width:40px;height:40px}#panel{display:flex;align-items:center;justify-content:center;background:#03101873;touch-action:pan-y}#sheet{width:min(94%,540px);max-height:96dvh;overflow:auto;background:linear-gradient(145deg,#19373afa,#0a1922fa);border:1px solid #c39257;border-radius:16px;box-shadow:0 14px 55px #0008;padding:20px;text-align:center}h1,h2{font-family:serif;color:#ffd391;margin:5px auto 12px}h1{font-size:36px}p{margin:10px 0}small,b{color:#8de5d7;letter-spacing:1px}small{font-size:13px}header,footer,.row{display:flex;align-items:center;justify-content:center;gap:6px}header{justify-content:space-between}footer{margin-top:14px}#hud nav{display:flex;justify-content:space-between}#status{background:#07161ee8;padding:6px 12px;display:inline-block;border-radius:10px;max-width:92%;margin-top:8px}#panel[hidden],[hidden]{display:none!important}
 #cross{position:absolute;left:50%;top:50%;border:2px solid #fff9;border-radius:50%}
 #hand{position:fixed;inset:0;color:#ffebbb;pointer-events:none;background:linear-gradient(#020b13b5,transparent 17%,transparent 81%,#020b13d9)}
@@ -114,19 +114,48 @@ const btn=(id,name,c='')=>`<button class="${c}" id="${id}">${name}</button>`, ro
 function stop(){C.reset();$('knob').style.transform=''}
 function show(id,body){if(ui!==id){stop();$('sheet').scrollTop=0}ui=id;$('hud').hidden=true;$('panel').hidden=false;$('sheet').innerHTML=body;save();dirty=true}
 function resume(){if(backTo){let k=backTo;backTo='';return enter(k)}leave();ui='';sel=-1;stop();$('hud').hidden=false;$('panel').hidden=true;$('joy').hidden=C.mode()!=='mobile';dirty=true;save()}
-function home(){let mob=C.mode()==='mobile';show('menu',`<small>CASINO　/　01　 ·　 빈 객실</small><h1>유리의 증언</h1><p>“같은 판에서 같은 패가 두 번 나왔다.”</p><p><img src="${photo}" style="width:min(100%,320px);display:block;margin:auto">누가 어디에서 이 사진을 찍었을까?</p>${row(btn('pc','PC',mob?'':'on')+btn('mobile','모바일',mob?'on':''))}<p>${mob?'왼쪽 엄지로 이동 · 오른쪽을 밀어 시점 조절':'WASD 이동 · 드래그 시점 · E 조사 · F 수첩'}</p><footer>${btn('prefs','감도')}${btn('start',s.win?'다시 둘러보기':'객장에 들어가기','gold')}${btn('reset','초기화')}</footer>`)}
+function home(){let mob=C.mode()==='mobile';show('menu',`<small>CASINO　/　01　 ·　 빈 객실 · 다이얼 1.1</small><h1>유리의 증언</h1><p>“같은 판에서 같은 패가 두 번 나왔다.”</p><p><img src="${photo}" style="width:min(100%,320px);display:block;margin:auto">누가 어디에서 이 사진을 찍었을까?</p>${row(btn('pc','PC',mob?'':'on')+btn('mobile','모바일',mob?'on':''))}<p>${mob?'왼쪽 엄지로 이동 · 오른쪽을 밀어 시점 조절':'WASD 이동 · 드래그 시점 · E 조사 · F 수첩'}</p><footer>${btn('prefs','감도')}${btn('start',s.win?'다시 둘러보기':'객장에 들어가기','gold')}${btn('reset','초기화')}</footer>`)}
 function settings(){show('prefs',`<h2>시점 감도</h2>${Object.entries(C.options()).map(([k,v])=>`<p><label>${({horizontal:'좌우',vertical:'상하',flipX:'좌우 반전',flipY:'상하 반전',sens:'마우스'})[k]} <input data-key=${k} ${typeof v==='boolean'?'type=checkbox '+(v?'checked':''):`type=range min=${k==='vertical'?0:.4} max=2 step=.1 value=${v}`}></label></p>`).join('')}${btn('menu2','메뉴')}`)}
 function head(title){return `<header><b>${title}</b>${btn('return','돌아가기')}</header>`}
 
 function book(){show('book',head('기록 사진 · 객장 도면')+`<img style="width:100%" src="${photo}"><p>거울은 동쪽 끝에 있다. 패와 반사상은 거울에서 같은 거리만큼 떨어져 보인다.</p><svg id=plan style="width:100%;touch-action:none;background:#081923" viewBox="0 0 500 215"></svg><p id=readout></p><small>점선 쪽을 눌러 가상의 패를 옮기고, 청록색 거울 위에서는 균열의 위치를 바꿔 보세요. 북벽까지 선을 연장하면 어느 벽화에 닿을까요?</small><p>측정판의 중심에서 이어지는 금을 따라가면 균열이 북벽에서 몇 칸 떨어져 있는지 알 수 있다.</p>`);plot();$('plan').onpointerdown=e=>{let box=$('plan').getBoundingClientRect(),x=(e.clientX-box.x)*500/box.width,y=(e.clientY-box.y)*215/box.height;if(x<265)s.depth=cl(Math.round((y-36)/24),1,4);else s.image=cl(Math.round((x-250)/20),1,11);plot();save()}}
 function plot(){let line='';for(let i=0;i<25;i++)line+=`<path d="M${10+20*i} 36v144" stroke="#35545b" stroke-dasharray="${i>12?'3 4':'0'}"/>`;for(let j=0;j<=6;j++)line+=`<path d="M10 ${36+24*j}h480" stroke="#36545d"/>`;let x=250+20*s.image,y=36+s.depth*24,z=10+20*point(12-s.image,s.depth);$('plan').innerHTML=line+`<path d="M250 36V180" stroke="#6fcfc3" stroke-width="5"/><path d="M${x} 180L250 ${y}L${z} 36" fill="none" stroke="#ffc36e" stroke-width="3"/><circle cx="250" cy="${y}" r="8" fill="#ffa860"/><circle cx="${x}" cy="180" r="8" fill="#ffa860"/><g fill="#ffe8b4" text-anchor="middle" font-size="19">${[0,1,2,3,4].map(i=>`<text x="${50+40*i}" y="25">${'ABCDE'[i]}</text>`).join('')}<text x="90" y="203">서쪽 패</text><text x="190" y="203">동쪽 패</text><text x="370" y="25">거울 뒤</text></g>`;$('readout').textContent=`균열: 북벽에서 ${s.depth}칸　·　반사상: 거울 뒤 ${s.image}칸`}
 function end(){s.win=true;leave();show('end',head('현상 기록 · 01')+`<h2>같은 판, 하나의 패</h2><img style="width:100%" src="${photo}"><p>두 번째 일곱은 거울에 비친 모습이었다. 촬영기 밑에는 딜러에게 책임을 떠넘기라는 메모와 환전 회랑 열쇠가 남아 있다.</p><a href="../brass-02/" style="color:#9af5db">2구역 · 환전 회랑으로 →</a>`)}
+// Screen-space angles are clockwise. pitch includes the transmission sign.
+function notch(v){return Math.sign(v)*Math.floor(Math.abs(v)+.50000001)}
+function dragged(g){g.travel=Math.max(g.travel||0,Math.hypot(g.dx,g.dy));return g.travel>=6}
+function dialAt(kind,i,[cx,cy],pitch){return {kind,i,cx,cy,pitch,f:0}}
+function trackDial(g){
+ if(!dragged(g))return 0;
+ const x=g.x-g.cx,y=g.y-g.cy,u=x+g.dx,v=y+g.dy;
+ if(!g.axis){
+  const tangent=Math.abs(x*g.dy-y*g.dx),radial=Math.abs(x*g.dx+y*g.dy);
+  g.axis=Math.hypot(x,y)>=12&&tangent>radial?'arc':'slide';g.angle=Math.atan2(y,x);g.sum=0;
+ }
+ if(g.axis==='slide')return g.kind==='g'?-g.dy/46:g.dx/(g.kind==='focus'?21:52);
+ if(Math.hypot(u,v)<7){g.angle=null;return g.sum/g.pitch}
+ const angle=Math.atan2(v,u),d=g.angle===null?0:angle-g.angle;
+ g.sum+=Math.atan2(Math.sin(d),Math.cos(d));g.angle=angle;return g.sum/g.pitch;
+}
+function ticks(g,offset){const n=notch(offset),count=Math.min(12,Math.abs(n-(g.tick||0)));g.tick=n;for(let j=0;j<count;j++)sound(680,.034,j*.018)}
+function installDialWheel(view){
+ let last='',time=0,rest=0;
+ view.addEventListener('wheel',e=>{
+  if(e.ctrlKey||C.mode()!=='pc'||!hand||hand!==ui||zoom<1||busy()||drag||!e.deltaY)return;
+  const g=pick(e.clientX,e.clientY);if(!g?.pitch)return;e.preventDefault();
+  const key=g.kind+g.i,now=performance.now(),d=-e.deltaY;
+  if(key!==last||now-time>180||rest*d<0)rest=0;
+  last=key;time=now;rest+=e.deltaMode?Math.sign(d)*40:d;if(Math.abs(rest)<40)return;
+  const n=Math.sign(rest)*Math.sign(g.pitch);rest=0;g.travel=10;g.dx=g.dy=0;
+  g.f=g.kind==='focus'?cl(s.focus+n,1,11):n;finish(g,true);save();dirty=true;
+ },{passive:false});
+}
 
 let hand='',zoom=0,drag=null,ac=null,info='',until=0,backTo='',tagN=0;
 const PI=Math.PI,cl=(v,l,h)=>Math.max(l,Math.min(h,v)),mix=(a,b,t)=>a+(b-a)*t,mod=(v,n)=>(v%n+n)%n;
-function sound(hz=420,t=.1){if(!ac)return;let o=ac.createOscillator(),v=ac.createGain(),z=ac.currentTime;o.type='triangle';o.frequency.value=hz;o.frequency.exponentialRampToValueAtTime(hz*.54,z+t);v.gain.value=.075;v.gain.exponentialRampToValueAtTime(.0001,z+t);o.connect(v).connect(ac.destination);o.start();o.stop(z+t)}
+function sound(hz=420,t=.1,delay=0){if(!ac)return;let o=ac.createOscillator(),v=ac.createGain(),z=ac.currentTime+delay;o.type='triangle';o.frequency.value=hz;o.frequency.exponentialRampToValueAtTime(hz*.54,z+t);v.gain.value=.075;v.gain.exponentialRampToValueAtTime(.0001,z+t);o.connect(v).connect(ac.destination);o.start();o.stop(z+t)}
 function notify(txt){until=performance.now()+1800;$('hint').textContent=txt}
-function enter(k){try{ac??=new AudioContext();ac.resume()}catch{}cancelHand();stop();$('panel').hidden=$('hud').hidden=true;$('hand').hidden=false;hand=ui=k;until=0;info=guide[k];$('hint').textContent=info;$('undo').hidden=!['gear','glass','mass','span'].includes(k);$('film').hidden=true;dirty=true;save()}
+function enter(k){try{ac??=new AudioContext();ac.resume()}catch{}cancelHand();stop();$('panel').hidden=$('hud').hidden=true;$('hand').hidden=false;hand=ui=k;until=0;info=guide[k]+(C.mode()==='pc'&&['gear','glass','span','booth'].includes(k)?' · 휠로 한 칸씩':'');$('hint').textContent=info;$('undo').hidden=!['gear','glass','mass','span'].includes(k);$('film').hidden=true;dirty=true;save()}
 function leave(){cancelHand();$('hand').hidden=true;$('film').hidden=true;dirty=true}
 function cancelHand(){if(drag){let old=drag;drag=null;finish(old,false);dirty=true}}
 function updateHand(dt){let q=zoom;zoom=cl(zoom+(ui===hand&&hand?1:-1)*dt*2.1,0,1);if(!zoom&&ui!==hand)hand='';if(zoom!==q)dirty=true;if(ui&&ui===hand&&until&&performance.now()>until){until=0;$('hint').textContent=info}animate(dt)}
@@ -138,12 +167,12 @@ function tag(p,text,cls=''){let box=$('tags'),el=box.children[tagN++];if(!el){el
 function labels(){tagN=0;cam.updateMatrixWorld();if(zoom>.96&&ui===hand&&hand)annotate();for(let i=tagN;i<$('tags').children.length;i++)$('tags').children[i].hidden=true}
 function dist(p,x,y){return Math.hypot(p[0]-x,p[1]-y)}
 function nearest(arr,x,y,r){let k=-1;arr.forEach((p,i)=>{let u=dist(p,x,y);if(u<r){k=i;r=u}});return k}
-const surface=$('view');surface.addEventListener('pointerdown',e=>{if(!hand||ui!==hand||zoom<.99||drag||busy())return;let x=e.clientX,y=e.clientY,p=pick(x,y);if(!p)return;surface.setPointerCapture(e.pointerId);drag={...p,id:e.pointerId,x,y,dx:0,dy:0};sound(255,.045);dirty=true});
+const surface=$('view');surface.addEventListener('pointerdown',e=>{if(e.button!==0||!hand||ui!==hand||zoom<1||drag||busy())return;let x=e.clientX,y=e.clientY,p=pick(x,y);if(!p)return;surface.setPointerCapture(e.pointerId);drag={...p,id:e.pointerId,x,y,dx:0,dy:0};sound(255,.045);dirty=true});
 surface.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;drag.dx=e.clientX-drag.x;drag.dy=e.clientY-drag.y;motion(drag);dirty=true});
-for(let type of ['pointerup','pointercancel','lostpointercapture'])surface.addEventListener(type,e=>{if(drag?.id!==e.pointerId)return;let old=drag;drag=null;finish(old,type==='pointerup');dirty=true;save()});
+for(let type of ['pointerup','pointercancel','lostpointercapture'])surface.addEventListener(type,e=>{if(drag?.id!==e.pointerId)return;let old=drag;if(type==='pointerup'){old.dx=e.clientX-old.x;old.dy=e.clientY-old.y;motion(old)}drag=null;finish(old,type==='pointerup');dirty=true;save()});
 $('out').onclick=()=>{if(!busy())resume()};$('undo').onclick=()=>{if(!busy()){cancelHand();resetHand();save();dirty=true}};$('memo').onclick=()=>{if(!busy()){backTo=hand;leave();book()}};
-
-const guide={rail:'단상을 좌우로 밀어 옮기고, 단상을 누르면 고리를 살펴봅니다.',gear:'두 고리를 좌우로 밀어 돌리고 붉은 빗장을 아래로 당기세요.',glass:'고리를 좌우로 밀어 중심의 금을 바깥까지 이으세요. 끝의 숫자는 북벽에서 잰 거리입니다.',west:'패를 옆으로 밀어 뒤집어 보세요. 수첩의 사진과 어느 모서리가 다른가요?',east:'패를 옆으로 밀어 뒷면을 살펴보세요.',booth:'렌즈를 좌우로 밀어 초점을 맞추고 붉은 셔터를 누르세요.'};
+installDialWheel(surface);
+const guide={rail:'단상을 좌우로 밀어 옮기고, 단상을 누르면 고리를 살펴봅니다.',gear:'고리를 따라 돌리거나 좌우로 미세요. 붉은 빗장은 아래로 당기세요.',glass:'고리를 돌려 중심의 금을 바깥까지 이으세요. 끝의 숫자는 북벽에서 잰 거리입니다.',west:'패를 옆으로 밀어 뒤집어 보세요. 수첩의 사진과 어느 모서리가 다른가요?',east:'패를 옆으로 밀어 뒷면을 살펴보세요.',booth:'렌즈를 돌리거나 좌우로 밀어 초점을 맞추고 붉은 셔터를 누르세요.'};
 let rings,gears,rail,focus,latch=0,rumble=0,flip=0,pressed=0;
 function resetRoom(){rail=s.x;rings=s.rings.slice();gears=s.q.slice();focus=s.focus;latch=0;flip=0}
 function initRoom(){resetRoom();for(let i of [0,1]){let p=m[i?'King':'Seven'];p.geometry.translate(i?-9:-4,6,-1.024);p.position.set(i?9:4,-6,1.024)}for(let el of $('film').children)el.style.backgroundImage=`url(${photo})`}
@@ -159,9 +188,9 @@ function animate(dt){let g=drag;
  function step(v,target,n=0,rate=16){let dif=target-v;if(n)dif=mod(dif+n/2,n)-n/2;if(Math.abs(dif)<.001)return target;dirty=true;return v+dif*(1-Math.exp(-rate*dt))}
  if(busy()){drop=cl(drop+(s.down?1:-1)*dt*.64,0,1);dirty=true;if(!busy()){sound(130,.34);save()}}
  rail=step(rail,g?.kind==='rail'?g.preview:s.x,0,18);
- for(let i=0;i<3;i++)rings[i]=step(rings[i],s.rings[i]+(g?.kind==='glass'&&i===g.i?g.f:0),4);
- for(let i=0;i<2;i++)gears[i]=step(gears[i],s.q[i]+(g?.kind==='gear'?g.f*(i&&g.i?-2:1):0),8);
- latch=step(latch,g?.kind==='bolt'?g.f:0);flip=step(flip,g?.kind==='card'?g.f:0);focus=step(focus,g?.kind==='focus'?g.f:s.focus);if(rumble||pressed){rumble=Math.max(0,rumble-dt);pressed=Math.max(0,pressed-dt);dirty=true}}
+ for(let i=0;i<3;i++)rings[i]=g?.kind==='glass'&&i===g.i?s.rings[i]+g.f:step(rings[i],s.rings[i],4);
+ for(let i=0;i<2;i++)gears[i]=g?.kind==='gear'?s.q[i]+g.f*(i&&g.i?-2:1):step(gears[i],s.q[i],8);
+ latch=step(latch,g?.kind==='bolt'?g.f:0);flip=step(flip,g?.kind==='card'?g.f:0);focus=g?.kind==='focus'?g.f:step(focus,s.focus);if(rumble||pressed){rumble=Math.max(0,rumble-dt);pressed=Math.max(0,pressed-dt);dirty=true}}
 function layout(){place(rail,gears[0],gears[1],drop*drop*(3-2*drop));m.Bolt.position.z+=rumble*.09*Math.sin(45*rumble);
  for(let i of [0,1]){let p=m[i?'King':'Seven'],a=hand===(i?'east':'west')?flip:0;p.rotation.y=PI*a;p.position.z=1.024+.21*Math.sin(PI*Math.abs(a))}
  m.GlassBase.position.set(11.86,-2,1.84);m.GlassBase.rotation.z=-PI/2;
@@ -172,26 +201,26 @@ function radius(k){let p=base(k);return Math.abs((k==='glass'?proj(11.8,-2.58,1.
 function annotate(){let k=hand,x=base(k),r=radius(k);
  if(k==='rail'){for(let j=1;j<=5;j++)tag(proj(j*2,-.29,3.67),'ABCDE'[j-1],Math.abs(j*2-rail)<.7?'hot':'');tag([x[0],x[1]+r*.63],'◀　룰렛　▶','mark')}
  if(k==='glass'){for(let j=0;j<4;j++)tag([x[0]+1.19*r*Math.sin(j*PI/2),x[1]-1.19*r*Math.cos(j*PI/2)],String(j+1),solved()&&j===1?'hot':'mark')}
+ if(drag?.pitch&&k!=='booth'){let n=notch(drag.f)*Math.sign(drag.pitch);tag([innerWidth/2,innerHeight-56],(n<0?'↶ ':n>0?'↷ ':'')+Math.abs(n)+'칸','hot')}
  if(k==='gear'){tag(proj(s.x-.59,-2,.52),'큰 고리');tag(proj(s.x+.59,-2,.52),'작은 고리');tag(proj(s.x,-2.1,1.105),'↓','hot')}
- if(k==='booth'){let f=$('film');f.hidden=false;let a=r*1.48;Object.assign(f.style,{left:x[0]-a/2+'px',top:x[1]-a/2+'px',width:a+'px',height:a+'px'});f.lastElementChild.style.backgroundPositionX=(100+(focus-8)*5)+'%';tag([x[0],x[1]+r*1.4],`거울 뒤 ${Math.round(focus)}칸`,'mark');tag(proj(8.42,.61,3.44),'셔터')}
+ if(k==='booth'){let f=$('film');f.hidden=false;let a=r*1.48;Object.assign(f.style,{left:x[0]-a/2+'px',top:x[1]-a/2+'px',width:a+'px',height:a+'px'});f.lastElementChild.style.backgroundPositionX=(100+(focus-8)*5)+'%';tag([x[0],x[1]+r*1.4],`거울 뒤 ${drag?.kind==='focus'?s.focus+notch(drag.f-s.focus):Math.round(focus)}칸`,'mark');tag(proj(8.42,.61,3.44),'셔터')}
 }
 function pick(x,y){let k=ui,p=base(k),r=radius(k),a=dist(p,x,y)/r;
  if(k==='rail'&&Math.abs(x-p[0])<Math.max(42,r*1.4)&&Math.abs(y-p[1])<Math.max(50,r))return {kind:k,preview:s.x,r};
  if(k==='gear'&&dist(pos('Bolt'),x,y)<Math.max(22,r*.33))return {kind:'bolt',f:0};
- if(k==='gear'&&a<1.22)return {kind:k,i:a<.67?1:0,f:0};
- if(k==='glass'&&a<1.1)return {kind:k,i:a<.42?0:a<.71?1:2,f:0};
- if(k==='booth'){if(dist(pos('Shutter'),x,y)<Math.max(24,r*.39))return {kind:'press'};if(a<1.14)return {kind:'focus',f:s.focus}}
+ if(k==='gear'&&a<1.22)return dialAt(k,a<.67?1:0,p,a<.67?-PI/2:PI/4);
+ if(k==='glass'&&a<1.1)return dialAt(k,a<.42?0:a<.71?1:2,p,PI/2);
+ if(k==='booth'){if(dist(pos('Shutter'),x,y)<Math.max(24,r*.39))return {kind:'press'};if(a<1.14)return {...dialAt('focus',0,p,.44),f:s.focus}}
  if((k==='east'||k==='west')&&dist(pos(k==='west'?'Seven':'King'),x,y)<Math.max(55,Math.min(innerWidth,innerHeight)*.21))return {kind:'card',f:0}}
-function motion(g){switch(g.kind){case 'glass':case 'gear':g.f=cl(g.dx/52,-1,1);break;case 'rail':g.preview=cl(s.x+g.dx/g.r,2,10);break;case 'bolt':g.f=cl(g.dy/53,0,1);break;case 'card':g.f=cl(g.dx/96,-1,1);break;case 'focus':g.f=cl(s.focus+g.dx/21,1,11);break}}
-function finish(g,ok){if(!ok)return;let n=Math.abs(g.dx)<5?1:Math.round(g.f);sound(380,.11);
- switch(g.kind){case 'rail':if(Math.abs(g.dx)<7){enter('gear');break}s.x=Math.round(g.preview/2)*2;s.px=s.x;s.py=3.22;s.yaw=0;s.pitch=0;break;
+function motion(g){dragged(g);switch(g.kind){case 'glass':case 'gear':g.f=trackDial(g);ticks(g,g.f);break;case 'rail':g.preview=cl(s.x+g.dx/g.r,2,10);break;case 'bolt':g.f=cl(g.dy/53,0,1);break;case 'card':g.f=cl(g.dx/96,-1,1);break;case 'focus':g.f=cl(s.focus+trackDial(g),1,11);ticks(g,g.f-s.focus);break}}
+function finish(g,ok){if(!ok)return;let tap=!dragged(g),n=tap?1:notch(g.f);if(g.kind==='press'&&!tap)return;if(g.pitch&&!n&&g.kind!=='focus')return;sound(380,.075);
+ switch(g.kind){case 'rail':if(tap){enter('gear');break}s.x=Math.round(g.preview/2)*2;s.px=s.x;s.py=3.22;s.yaw=0;s.pitch=0;break;
  case 'glass':s.rings[g.i]=mod(s.rings[g.i]+n,4);if(solved())sound(890,.4);break;
- case 'gear':s.q=change(s.q,g.i,n);break;
+ case 'gear':s.q=change(s.q,g.i,n%8);break;
  case 'bolt':if(g.f<.55)break;if(!fit(s.q)){rumble=.46;sound(110,.25);notify('빗장이 걸렸다. 두 홈과 빗장의 위치를 비교해 보세요.');break}
  s.px=s.x;s.py=4.42;s.yaw=0;s.pitch=.14;s.down=true;resume();sound(185,.55);break;
- case 'focus':s.focus=Math.round(g.f);break;
+ case 'focus':s.focus=cl(s.focus+(tap?1:notch(g.f-s.focus)),1,11);break;
  case 'press':pressed=.19;if(s.focus===8&&s.x===8){sound(670,.45);end()}else{sound(125,.2);notify('필름의 위아래가 어긋났다. 유리의 금을 맞춰 보세요.')}break}}
-
 function hud(){let k=target();$('act').disabled=!k||busy();$('act').textContent=titles[k]||'조사';$('status').textContent=k?titles[k]:s.down?'계단을 올라 촬영실로':'왼쪽·오른쪽 탁자　/　동쪽 거울　/　정면 단상'}
 function emit(id,u,v){if(busy()||zoom>0&&!ui)return;if(id==='journal'&&hand){$('memo').click();return}if(id==='back')return ui?resume():home();if(id==='journal')return book();if(ui)return;if(id==='inspect'){let k=target();if(k==='fold'){s.down=false;s.q=[4,2];save();return}if(k)enter(k);return}
  if(id==='center'){s.yaw=0;s.pitch=.045}if(id==='look'){s.yaw+=u;s.pitch=Math.max(-1.18,Math.min(1.15,s.pitch+v))}dirty=true}

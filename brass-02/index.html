@@ -1,4 +1,4 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>사라진 몫 · 카지노 02</title><link rel=icon href="data:,"><style>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>사라진 몫 · 카지노 02 · 다이얼 1.1</title><link rel=icon href="data:,"><style>
 *{box-sizing:border-box;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}body{margin:0;background:#08161b;color:#f5edd7;font:15px/1.55 system-ui;word-break:keep-all;overflow:hidden}canvas,#hud,#panel{position:fixed;inset:0;width:100%;height:100%;touch-action:none}#hud{text-align:center;padding:14px;background:linear-gradient(#061119aa,transparent 25%,transparent 72%,#06111999)}button{background:#142e35f5;color:inherit;border:1px solid #977854;border-radius:8px;padding:8px 13px;font:600 15px system-ui;min-height:44px;min-width:44px;touch-action:manipulation;cursor:pointer}button:hover{border-color:#9efae5}button:active,.on,.gold{background:#ffd391;color:#192b31}button:disabled{opacity:.6}#act{position:absolute;bottom:32px;right:16px;width:118px;height:56px}#joy{position:absolute;bottom:24px;left:24px;border:1px solid #fff7;border-radius:50%;padding:32px;background:#2344}#knob{background:#fff9;border-radius:50%;width:40px;height:40px}#panel{display:flex;align-items:center;justify-content:center;background:#03101873;touch-action:pan-y}#sheet{width:min(94%,540px);max-height:96dvh;overflow:auto;background:linear-gradient(145deg,#19373afa,#0a1922fa);border:1px solid #c39257;border-radius:16px;box-shadow:0 14px 55px #0008;padding:20px;text-align:center}h1,h2{font-family:serif;color:#ffd391;margin:5px auto 12px}h1{font-size:36px}p{margin:10px 0}small,b{color:#8de5d7;letter-spacing:1px}small{font-size:13px}header,footer,.row{display:flex;align-items:center;justify-content:center;gap:6px}header{justify-content:space-between}footer{margin-top:14px}#hud nav{display:flex;justify-content:space-between}#status{background:#07161ee8;padding:6px 12px;display:inline-block;border-radius:10px;max-width:92%;margin-top:8px}#panel[hidden],[hidden]{display:none!important}
 #cross{position:absolute;left:50%;top:50%;border:2px solid #fff9;border-radius:50%}
 #hand{position:fixed;inset:0;color:#ffebbb;pointer-events:none;background:linear-gradient(#020b13b5,transparent 17%,transparent 81%,#020b13d9)}
@@ -153,7 +153,7 @@ const btn=(id,name,c='')=>`<button class="${c}" id="${id}">${name}</button>`, ro
 function stop(){C.reset();$('knob').style.transform=''}
 function show(id,body){if(ui!==id){stop();$('sheet').scrollTop=0}ui=id;$('hud').hidden=true;$('panel').hidden=false;$('sheet').innerHTML=body;save();dirty=true}
 function resume(){if(backTo){let k=backTo;backTo='';return enter(k)}leave();if(ui==='beam')lamp.leave();ui='';sel=-1;stop();$('hud').hidden=false;$('panel').hidden=true;$('joy').hidden=C.mode()!=='mobile';dirty=true;save()}
-function home(){let mob=C.mode()==='mobile';show('menu',`<small>CASINO　/　02　 ·　 환전 회랑</small><h1>사라진 몫</h1><p>“딜러가 한 몫을 빼돌렸다.”</p><p>남은 건 다섯 개의 추와 네 자리뿐이다.<br>건너편 회수실에 그날의 장부가 있다.</p>${row(btn('pc','PC',mob?'':'on')+btn('mobile','모바일',mob?'on':''))}<p>${mob?'왼쪽 엄지로 이동 · 오른쪽을 밀어 시점 조절':'WASD 이동 · 드래그 시점 · E 조사 · F 수첩'}</p><footer>${btn('prefs','감도')}${btn('start',s.win?'다시 둘러보기':'회랑에 들어가기','gold')}${btn('reset','초기화')}</footer>`)}
+function home(){let mob=C.mode()==='mobile';show('menu',`<small>CASINO　/　02　 ·　 환전 회랑 · 다이얼 1.1</small><h1>사라진 몫</h1><p>“딜러가 한 몫을 빼돌렸다.”</p><p>남은 건 다섯 개의 추와 네 자리뿐이다.<br>건너편 회수실에 그날의 장부가 있다.</p>${row(btn('pc','PC',mob?'':'on')+btn('mobile','모바일',mob?'on':''))}<p>${mob?'왼쪽 엄지로 이동 · 오른쪽을 밀어 시점 조절':'WASD 이동 · 드래그 시점 · E 조사 · F 수첩'}</p><footer>${btn('prefs','감도')}${btn('start',s.win?'다시 둘러보기':'회랑에 들어가기','gold')}${btn('reset','초기화')}</footer>`)}
 function settings(){show('prefs',`<h2>시점 감도</h2>${Object.entries(C.options()).map(([k,v])=>`<p><label>${({horizontal:'좌우',vertical:'상하',flipX:'좌우 반전',flipY:'상하 반전',sens:'마우스'})[k]} <input data-key=${k} ${typeof v==='boolean'?'type=checkbox '+(v?'checked':''):`type=range min=${k==='vertical'?0:.4} max=2 step=.1 value=${v}`}></label></p>`).join('')}${btn('menu2','메뉴')}`)}
 function head(title){return `<header><b>${title}</b>${btn('return','돌아가기')}</header>`}
 function records(){let r=ray(s.mask);return `<small>수첩　/　현재 배치</small><p>빛　${s.seen.beam?sig(r.order)+(r.full?'　◉':'　…'):'미확인'}<br>저울　${s.seen.mass?s.w.slice(0,4).map((v,i)=>symbols[i]+v).join('　')+(delta(s.w).some(Boolean)?'　기울어짐':'　수평'):'미확인'}</p>`}
@@ -161,11 +161,41 @@ function book(){if(ui==='beam')lamp.leave();show('book',head('딜러의 수첩')
 function beam(){lamp.enter()}
 function mass(){s.seen.mass=true;enter('mass')}function span(){enter('span')}
 function end(){s.win=true;show('end',head('회수실　/　봉인 장부')+`<h1>다섯 번째 몫</h1><p>배당 네 건　·　별도 회수 두 닢</p><p>장부 사이에 같은 영수증이 수십 장 끼워져 있다.<br>모두 딜러가 출근하기 전에 발행됐다.</p><hr><p>“매 판 두 닢은 회수실로. 손실은 딜러 앞으로.”<br><b>지배인 직인</b></p><small>카지노 02　·　회수실 도착</small>`)}
+// Screen-space angles are clockwise. pitch includes the transmission sign.
+function notch(v){return Math.sign(v)*Math.floor(Math.abs(v)+.50000001)}
+function dragged(g){g.travel=Math.max(g.travel||0,Math.hypot(g.dx,g.dy));return g.travel>=6}
+function dialAt(kind,i,[cx,cy],pitch){return {kind,i,cx,cy,pitch,f:0}}
+function trackDial(g){
+ if(!dragged(g))return 0;
+ const x=g.x-g.cx,y=g.y-g.cy,u=x+g.dx,v=y+g.dy;
+ if(!g.axis){
+  const tangent=Math.abs(x*g.dy-y*g.dx),radial=Math.abs(x*g.dx+y*g.dy);
+  g.axis=Math.hypot(x,y)>=12&&tangent>radial?'arc':'slide';g.angle=Math.atan2(y,x);g.sum=0;
+ }
+ if(g.axis==='slide')return g.kind==='g'?-g.dy/46:g.dx/(g.kind==='focus'?21:52);
+ if(Math.hypot(u,v)<7){g.angle=null;return g.sum/g.pitch}
+ const angle=Math.atan2(v,u),d=g.angle===null?0:angle-g.angle;
+ g.sum+=Math.atan2(Math.sin(d),Math.cos(d));g.angle=angle;return g.sum/g.pitch;
+}
+function ticks(g,offset){const n=notch(offset),count=Math.min(12,Math.abs(n-(g.tick||0)));g.tick=n;for(let j=0;j<count;j++)sound(680,.034,j*.018)}
+function installDialWheel(view){
+ let last='',time=0,rest=0;
+ view.addEventListener('wheel',e=>{
+  if(e.ctrlKey||C.mode()!=='pc'||!hand||hand!==ui||zoom<1||busy()||drag||!e.deltaY)return;
+  const g=pick(e.clientX,e.clientY);if(!g?.pitch)return;e.preventDefault();
+  const key=g.kind+g.i,now=performance.now(),d=-e.deltaY;
+  if(key!==last||now-time>180||rest*d<0)rest=0;
+  last=key;time=now;rest+=e.deltaMode?Math.sign(d)*40:d;if(Math.abs(rest)<40)return;
+  const n=Math.sign(rest)*Math.sign(g.pitch);rest=0;g.travel=10;g.dx=g.dy=0;
+  g.f=g.kind==='focus'?cl(s.focus+n,1,11):n;finish(g,true);save();dirty=true;
+ },{passive:false});
+}
+
 let hand='',zoom=0,drag=null,ac=null,info='',until=0,backTo='',tagN=0;
 const PI=Math.PI,cl=(v,l,h)=>Math.max(l,Math.min(h,v)),mix=(a,b,t)=>a+(b-a)*t,mod=(v,n)=>(v%n+n)%n;
-function sound(hz=420,t=.1){if(!ac)return;let o=ac.createOscillator(),v=ac.createGain(),z=ac.currentTime;o.type='triangle';o.frequency.value=hz;o.frequency.exponentialRampToValueAtTime(hz*.54,z+t);v.gain.value=.075;v.gain.exponentialRampToValueAtTime(.0001,z+t);o.connect(v).connect(ac.destination);o.start();o.stop(z+t)}
+function sound(hz=420,t=.1,delay=0){if(!ac)return;let o=ac.createOscillator(),v=ac.createGain(),z=ac.currentTime+delay;o.type='triangle';o.frequency.value=hz;o.frequency.exponentialRampToValueAtTime(hz*.54,z+t);v.gain.value=.075;v.gain.exponentialRampToValueAtTime(.0001,z+t);o.connect(v).connect(ac.destination);o.start();o.stop(z+t)}
 function notify(txt){until=performance.now()+1800;$('hint').textContent=txt}
-function enter(k){try{ac??=new AudioContext();ac.resume()}catch{}cancelHand();stop();$('panel').hidden=$('hud').hidden=true;$('hand').hidden=false;hand=ui=k;until=0;info=guide[k];$('hint').textContent=info;$('undo').hidden=!['gear','glass','mass','span'].includes(k);$('film').hidden=true;dirty=true;save()}
+function enter(k){try{ac??=new AudioContext();ac.resume()}catch{}cancelHand();stop();$('panel').hidden=$('hud').hidden=true;$('hand').hidden=false;hand=ui=k;until=0;info=guide[k]+(C.mode()==='pc'&&['gear','glass','span','booth'].includes(k)?' · 휠로 한 칸씩':'');$('hint').textContent=info;$('undo').hidden=!['gear','glass','mass','span'].includes(k);$('film').hidden=true;dirty=true;save()}
 function leave(){cancelHand();$('hand').hidden=true;$('film').hidden=true;dirty=true}
 function cancelHand(){if(drag){let old=drag;drag=null;finish(old,false);dirty=true}}
 function updateHand(dt){let q=zoom;zoom=cl(zoom+(ui===hand&&hand?1:-1)*dt*2.1,0,1);if(!zoom&&ui!==hand)hand='';if(zoom!==q)dirty=true;if(ui&&ui===hand&&until&&performance.now()>until){until=0;$('hint').textContent=info}animate(dt)}
@@ -177,12 +207,12 @@ function tag(p,text,cls=''){let box=$('tags'),el=box.children[tagN++];if(!el){el
 function labels(){tagN=0;cam.updateMatrixWorld();if(zoom>.96&&ui===hand&&hand)annotate();for(let i=tagN;i<$('tags').children.length;i++)$('tags').children[i].hidden=true}
 function dist(p,x,y){return Math.hypot(p[0]-x,p[1]-y)}
 function nearest(arr,x,y,r){let k=-1;arr.forEach((p,i)=>{let u=dist(p,x,y);if(u<r){k=i;r=u}});return k}
-const surface=$('view');surface.addEventListener('pointerdown',e=>{if(!hand||ui!==hand||zoom<.99||drag||busy())return;let x=e.clientX,y=e.clientY,p=pick(x,y);if(!p)return;surface.setPointerCapture(e.pointerId);drag={...p,id:e.pointerId,x,y,dx:0,dy:0};sound(255,.045);dirty=true});
+const surface=$('view');surface.addEventListener('pointerdown',e=>{if(e.button!==0||!hand||ui!==hand||zoom<1||drag||busy())return;let x=e.clientX,y=e.clientY,p=pick(x,y);if(!p)return;surface.setPointerCapture(e.pointerId);drag={...p,id:e.pointerId,x,y,dx:0,dy:0};sound(255,.045);dirty=true});
 surface.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;drag.dx=e.clientX-drag.x;drag.dy=e.clientY-drag.y;motion(drag);dirty=true});
-for(let type of ['pointerup','pointercancel','lostpointercapture'])surface.addEventListener(type,e=>{if(drag?.id!==e.pointerId)return;let old=drag;drag=null;finish(old,type==='pointerup');dirty=true;save()});
+for(let type of ['pointerup','pointercancel','lostpointercapture'])surface.addEventListener(type,e=>{if(drag?.id!==e.pointerId)return;let old=drag;if(type==='pointerup'){old.dx=e.clientX-old.x;old.dy=e.clientY-old.y;motion(old)}drag=null;finish(old,type==='pointerup');dirty=true;save()});
 $('out').onclick=()=>{if(!busy())resume()};$('undo').onclick=()=>{if(!busy()){cancelHand();resetHand();save();dirty=true}};$('memo').onclick=()=>{if(!busy()){backTo=hand;leave();book()}};
-
-const guide={mass:'추를 들어 다른 자리로 옮기세요. 두 문양의 합을 저울마다 비교하세요.',span:'손잡이를 위아래로 밀어 두 판을 돌리고 붉은 레버를 아래로 당기세요.'};
+installDialWheel(surface);
+const guide={mass:'추를 들어 다른 자리로 옮기세요. 두 문양의 합을 저울마다 비교하세요.',span:'손잡이를 돌리거나 위아래로 미세요. 붉은 레버는 아래로 당기세요.'};
 let rot=[0,0,0,0],balance=[0,0,0],vel=[0,0,0],slabs=s.q.slice(),weights=s.w.map((_,i)=>[s.w.indexOf(i+1),0]),lever=0,shake=0;
 const busy=()=>s.open&&drop<1,wx=i=>2.16+.406*(2-i),gx=i=>5.91-.49*i;
 function closeUp(){if(hand==='mass')aim([2.16,2.76,4.24],[2.16,.8,4.24],frame(2.36,1.52,1.62));if(hand==='span')aim([5,2.83,5.25],[5,-.65,3.14],frame(2.91,2.24,2.96))}
@@ -190,21 +220,27 @@ function resetHand(){if(ui==='mass')s.w=fresh().w;else{s.q=fresh().q;rot.fill(0)
 function animate(dt){let dest=s.w.slice(),held=drag?.kind==='w';if(held)dest[drag.i]=0;
  let change=false;function glide(a,b,speed=14){if(Math.abs(a-b)<.001)return b;change=true;return mix(a,b,1-Math.exp(-speed*dt))}
  delta(dest).forEach((v,i)=>{let goal=cl(v*.095,-.43,.43);for(let j=0;j<6;j++){vel[i]+=(180*(goal-balance[i])-13*vel[i])*dt/6;balance[i]+=vel[i]*dt/6}if(Math.abs(vel[i])+Math.abs(goal-balance[i])>.001)change=true});
- s.w.forEach((v,i)=>{let p=weights[v-1],grab=held&&drag.i===i;p[0]=glide(p[0],grab?drag.slot:i,grab?45:13);p[1]=glide(p[1],grab?.23:Math.min(.12,Math.abs(p[0]-i)*.16),v>3?13:19)});
- let preview=s.q;if(drag?.kind==='g')preview=turn(s.q,drag.i,Math.sign(drag.f));
- s.q.forEach((n,j)=>{let goal=preview===s.q?n:mix(n,preview[j],Math.abs(drag.f));slabs[j]=glide(slabs[j],goal)});
+ s.w.forEach((v,i)=>{let p=weights[v-1],grab=held&&drag.i===i;p[0]=glide(p[0],grab&&drag.to>=0?drag.slot:i,grab?45:13);p[1]=glide(p[1],grab?.23:Math.min(.12,Math.abs(p[0]-i)*.16),v>3?13:19)});
+ let preview=spanPreview();
+ s.q.forEach((n,j)=>{slabs[j]=preview===s.q?glide(slabs[j],n):preview[j]});
  if(shake>0){shake=Math.max(0,shake-dt);change=true}lever=glide(lever,s.open?1:drag?.kind==='brake'?drag.f:0);if(change)dirty=true}
 function layout(){balance.forEach((v,i)=>{let o=m['Bar'+i];o.position.set(2.16+.693*(1-i),.932,4.43);o.rotation.y=-v});weights.forEach(([slot,lift],i)=>{m['Weight'+(i+1)].position.set(wx(slot),1.01+lift*.58,3.595+.036*(i+1)+lift)});
  let off=Math.min(1,drop*3)*1.39;m.Desk.position.set(5,.38,3.06-off);m.Brake.position.set(4,.56,3.22-off-.3*lever+Math.sin(shake*45)*shake*.1);
- slabs.forEach((v,i)=>{let gear=m['Gear'+i];gear.position.set(gx(i),.53,3.06-off);gear.rotation.y=rot[i]+(drag?.kind==='g'&&drag.i===i?drag.f*PI/2:0);let p=m['Slab'+i];p.position.set(5,-1-i*2,2.28);let t=cl((drop-.12-i*.08)/.64,0,1);p.rotation.x=((1-t*t*(3-2*t))*(.24+v*.21)+Math.sin(shake*46)*shake*.13)*(i%2?1:-1)})}
+ slabs.forEach((v,i)=>{let gear=m['Gear'+i];gear.position.set(gx(i),.53,3.06-off);gear.rotation.y=rot[i]-(drag?.kind==='g'&&drag.i===i?drag.f*PI/2:0);let p=m['Slab'+i];p.position.set(5,-1-i*2,2.28);let t=cl((drop-.12-i*.08)/.64,0,1);p.rotation.x=((1-t*t*(3-2*t))*(.24+v*.21)+Math.sin(shake*46)*shake*.13)*(i%2?1:-1)})}
+function spanPreview(){
+ if(drag?.kind!=='g')return s.q;
+ const {i,f}=drag,n=Math.trunc(f),a=turn(s.q,i,n%5),b=turn(s.q,i,(n+Math.sign(f))%5);
+ return a.map((v,j)=>mix(v,b[j],Math.abs(f-n)))
+}
+function shown(j){return drag?.kind==='g'?turn(s.q,drag.i,notch(drag.f)%5)[j]:s.q[j]}
 function annotate(){if(ui==='mass'){
  balance.forEach((v,i)=>tag(proj(2.16+.693*(1-i),.94,4.76),symbols[i]+' + '+symbols[i+1]+' = '+target[i],Math.abs(v)<.008?'hot':''));
  s.w.forEach((v,i)=>{tag(proj(wx(i),1,4.088),symbols[i]||'제외',drag?.to===i?'hot':'mark');let p=pos('Weight'+v);tag(p,String(v),'mark')});
- }else if(ui==='span'){s.q.forEach((v,i)=>{tag(proj(gx(i),.56,3.34),'ⅠⅡⅢⅣ'[i]+'  '+Math.round(slabs[i]),drag?.kind==='g'&&pairs[drag.i].includes(i)?'hot':'mark');tag(proj(gx(i),.56,2.79),pairs[i].map(j=>'ⅠⅡⅢⅣ'[j]).join('·'));tag(proj(5,-1-i*2,2.52),String(Math.round(slabs[i])),'hot')});tag(proj(4,.57,2.81),'↓')}}
+ }else if(ui==='span'){s.q.forEach((v,i)=>{tag(proj(gx(i),.56,3.34),'ⅠⅡⅢⅣ'[i]+'  '+shown(i),drag?.kind==='g'&&pairs[drag.i].includes(i)?'hot':'mark');tag(proj(gx(i),.56,2.79),pairs[i].map(j=>'ⅠⅡⅢⅣ'[j]).join('·'));tag(proj(5,-1-i*2,2.52),String(shown(i)),'hot')});tag(proj(4,.57,2.81),'↓')}}
 function pick(x,y){if(ui==='mass'){let i=nearest(s.w.map(v=>pos('Weight'+v)),x,y,Math.max(34,Math.abs(pos('Weight'+s.w[1])[0]-pos('Weight'+s.w[0])[0])*.65));if(i>=0)return {kind:'w',i,slot:i,to:i}}
- if(ui==='span'){let r=pos('Gear1')[0]-pos('Gear0')[0];if(dist(pos('Brake'),x,y)<Math.max(23,r*.48))return {kind:'brake',f:0};let i=nearest(rot.map((_,j)=>pos('Gear'+j)),x,y,Math.max(24,r*.54));if(i>=0)return {kind:'g',i,f:0}}}
-function motion(p){if(p.kind==='w'){let a=proj(wx(0),1.01,3.7)[0],step=proj(wx(1),1.01,3.7)[0]-a;p.slot=cl(p.i+p.dx/step,0,4);p.to=Math.abs(p.dy)<Math.max(80,step*1.4)&&p.x+p.dx>a-.55*step&&p.x+p.dx<a+4.55*step?Math.round(p.slot):-1}else if(p.kind==='g')p.f=cl(-p.dy/46,-1,1);else p.f=cl(p.dy/50,0,1)}
-function finish(p,ok){if(!ok)return;if(p.kind==='w'){let i=p.i,j=p.to;if(j>=0)[s.w[i],s.w[j]]=[s.w[j],s.w[i]];sound(440-42*s.w[i],.21)}else if(p.kind==='g'){if(Math.abs(p.f)<.4)return;let n=Math.sign(p.f);s.q=turn(s.q,p.i,n);rot[p.i]+=n*PI/2;sound(293)}else if(p.f>.55){if(!fits(s.q)){shake=.46;sound(98,.35);return notify('빗장이 걸렸다. 네 판의 하중을 다시 살펴보자.')}sound(172,.55);s.open=true;s.x=5;s.y=2.85;s.pitch=-.35;s.yaw=0;resume()}}
+ if(ui==='span'){let r=pos('Gear1')[0]-pos('Gear0')[0];if(dist(pos('Brake'),x,y)<Math.max(23,r*.48))return {kind:'brake',f:0};let i=nearest(rot.map((_,j)=>pos('Gear'+j)),x,y,Math.max(24,r*.54));if(i>=0)return dialAt('g',i,pos('Gear'+i),PI/2)}}
+function motion(p){if(p.kind==='w'){let a=proj(wx(0),1.01,3.7)[0],step=proj(wx(1),1.01,3.7)[0]-a;p.slot=cl(p.i+p.dx/step,0,4);p.to=Math.abs(p.dy)<Math.max(80,step*1.4)&&p.x+p.dx>a-.55*step&&p.x+p.dx<a+4.55*step?Math.round(p.slot):-1}else if(p.kind==='g'){p.f=trackDial(p);ticks(p,p.f)}else p.f=cl(p.dy/50,0,1)}
+function finish(p,ok){if(!ok)return;if(p.kind==='w'){let i=p.i,j=p.to;if(j>=0)[s.w[i],s.w[j]]=[s.w[j],s.w[i]];sound(440-42*s.w[i],.21)}else if(p.kind==='g'){let n=dragged(p)?notch(p.f):1;if(!n)return;s.q=turn(s.q,p.i,n%5);rot[p.i]-=n*PI/2;sound(293)}else if(p.f>.55){if(!fits(s.q)){shake=.46;sound(98,.35);return notify('빗장이 걸렸다. 네 판의 하중을 다시 살펴보자.')}sound(172,.55);s.open=true;s.x=5;s.y=2.85;s.pitch=-.35;s.yaw=0;resume()}}
 function hud(){let k=near();$('act').textContent=({beam:'배당등',mass:'저울',span:s.open?'수첩':'회수교',vault:'장부 열기',road:'수첩'})[k];$('status').textContent=s.open?(drop<1?'다리가 내려오는 중':k==='vault'?'회수실 · 봉인이 풀렸다':'금고까지 걸어서 이동'):k==='span'?'← 배당등　│　회수교　│　저울 →':k==='beam'?'배당등　·　가운데로 →':'← 가운데　·　저울'}
 function emit(id,u,v){if(busy()||zoom>0&&!ui)return;if(id==='journal'&&hand){$('memo').click();return}if(id==='back'){return ui?resume():home()}if(id==='journal')return book();if(ui)return;if(id==='inspect'){let k=near();return k==='vault'?end():k==='road'||s.open&&k==='span'?book():({mass,span,beam})[k]()}
  if(id==='center'){s.yaw=0;s.pitch=-.21}if(id==='look'){s.yaw+=u;s.pitch=Math.max(-1.18,Math.min(1.15,s.pitch+v))}dirty=true}
