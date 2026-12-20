@@ -1,8 +1,16 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>빈 객실 Ⅰ · 두 판을 본 사람</title><style>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>터치 1.1 · 빈 객실 Ⅰ · 두 판을 본 사람</title><style>
 *{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none}body{margin:0;background:#08141b;color:#fff2d5;word-break:keep-all;font:16px/1.55 system-ui,sans-serif;overflow:hidden}#view,#vignette,#hud,#panel,#flash{position:fixed;inset:0;width:100%;height:100%}#vignette{pointer-events:none;background:radial-gradient(ellipse,transparent 50%,#08081963)}#flash{pointer-events:none;opacity:0;background:#fff9df;transition:opacity .55s}button,.tag{color:inherit;font:600 15px system-ui;background:#101e29eb;border:1px solid #bd995982;padding:11px 16px;border-radius:8px;min-height:44px;cursor:pointer}button:hover{border-color:#ffdd91;background:#27374a}button:active{transform:translateY(2px)}button:disabled{opacity:.4}.gold{background:#f6cd8e!important;color:#281b13;border-color:#f8df9a}small,.amber{color:#ffcf89}small{letter-spacing:.16em;font-size:13px}#top{position:absolute;top:14px;right:17px;left:17px;display:flex;gap:7px;align-items:center}#clock{margin-right:auto;background:#0c171fd9;padding:7px 12px;font:14px monospace;border-radius:5px}#point{position:absolute;top:50%;left:50%;width:5px;height:5px;background:ivory;border-radius:100%;box-shadow:0 0 3px #000}#act{position:absolute;bottom:45px;right:23px;max-width:48%}#joy{position:absolute;width:106px;height:106px;bottom:22px;left:21px;background:#06152573;border:1px solid #ffe8b594;border-radius:50%}#thumb{position:absolute;inset:30px;background:#ffe3adcf;border-radius:50%}#msg{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#091926ed;border-left:3px solid #ffd594;padding:8px 15px;width:max-content;max-width:95%;font-size:15px;text-align:center;pointer-events:none;z-index:5}#msg:empty,#tools:empty{display:none}#tools{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:min(96%,690px);background:#08151dec;border:1px solid #b1936857;border-radius:12px;padding:10px;text-align:center}#tools .buttons{justify-content:center;margin-top:5px}#tools small{letter-spacing:.03em}#panel{display:grid;place-items:center;background:#06121bbb;padding:14px;overflow:auto}#sheet{background:linear-gradient(140deg,#17323bfa,#0b1721fc);border:1px solid #ccac70ad;box-shadow:0 15px 55px #0007;border-radius:14px;padding:clamp(18px,3vw,36px);width:min(100%,620px);max-height:94dvh;overflow:auto;scrollbar-width:thin}#panel,#sheet,#sheet *{touch-action:pan-y}#panel.home{background:linear-gradient(90deg,#020d17c9,transparent);justify-items:start;padding:6vw}#panel.home #sheet{max-width:420px;width:100%;background:linear-gradient(150deg,#081a24f5,#12202ada)}h1,h2{font-family:Georgia,'NanumMyeongjo',serif;margin:9px 0;color:#ffe7b4}h1{font-size:clamp(40px,6vw,62px);letter-spacing:.08em}h2{font-size:27px}p{color:#d3e1de;margin:12px 0}.buttons{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.photo{width:100%;border:7px solid #efe0c3;display:block}#plan{width:100%;background:#0a212a;touch-action:none}#sheet label{display:flex;justify-content:space-between;align-items:center;margin:15px 0}input{width:45%}#sheet .row{margin-bottom:15px;position:sticky;top:0;z-index:1}#sheet .row button{font-size:14px;padding:9px 13px}.topline{display:flex;justify-content:space-between;align-items:center}#sheet #plan *{touch-action:none}#guide{font-size:14px;color:#b7cacf}#sheet #plan{touch-action:none}[hidden]{display:none!important}
 @media(max-width:640px),(max-height:530px){body{font-size:14px}#top{top:7px;left:6px;right:6px;gap:4px}button,#sheet .row button{font-size:13px;padding:8px 10px}#clock{font-size:12px;padding:5px}#msg{top:55px;font-size:13px}#tools{bottom:5px;padding:6px}#tools button{padding:5px 8px}#panel.home{padding:10px}#sheet{padding:14px}#sheet .buttons{gap:4px}#tools small{font-size:12px}#tools .buttons{gap:4px}h2{font-size:22px}}
 @media(max-height:490px){#tools{left:auto;right:10px;transform:none;width:32%;max-height:73%;overflow:auto;bottom:10px}#tools small{display:none}#tools .buttons{margin:4px 0}#top{top:4px}#msg{left:32%;top:53px;max-width:62%}#sheet{max-height:90dvh}#panel.home #sheet{max-width:530px}h1{font-size:32px}p{margin:6px 0}}
-</style><canvas id=view></canvas><div id=vignette></div><div id=hud hidden><div id=top><span id=clock></span><button id=back>돌아가기</button><button id=book>사진첩</button><button id=pause>메뉴</button></div><div id=point></div><div id=joy><div id=thumb></div></div><button id=act class=gold></button><div id=tools></div></div><div id=msg></div><div id=panel class=home><div id=sheet>빈 객실을 여는 중…</div></div><div id=flash></div><script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
+#sheet input[type=range]{height:44px;touch-action:none;accent-color:#ffd184}#sheet label{min-height:44px;margin:3px 0}#sheet input[type=checkbox]{height:23px;width:23px;accent-color:#ffd184}#sheet label output{font-size:13px;color:#ffd184}
+#center{position:absolute;right:var(--edge);bottom:calc(var(--base) + 64px)}
+:root{--edge:max(16px,env(safe-area-inset-right));--base:calc(16px + env(safe-area-inset-bottom));--west:max(16px,env(safe-area-inset-left))}
+#top{top:max(8px,env(safe-area-inset-top));left:var(--west);right:var(--edge)}#joy{left:var(--west);bottom:var(--base)}#back{order:-1}#tabs{justify-content:space-between;background:#10212d}#return{order:-1}
+#hud.touch #act,#hud.touch>.primary{position:absolute;right:var(--edge);bottom:var(--base);width:118px;height:56px;font-size:14px;padding:4px;border-radius:16px;touch-action:none;transform:none}
+#hud.touch #act:disabled{background:#0b1c29db!important;color:#eee3ce;border-color:#ddc693;opacity:.75}
+#hud.touch #tools{bottom:calc(var(--base) + 65px);max-width:calc(100% - var(--west) - var(--edge))}#hud.touch #buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#hud.touch #buttons button{min-width:44px;min-height:46px;padding:4px}#hud.touch #buttons:has(#minus){grid-template-columns:1fr 2fr 1fr}#hud.touch #buttons:has(#compare){grid-template-columns:1fr}#hud.touch #reset{grid-column:1/-1}#hud.touch #buttons button:only-child{grid-column:1/-1}
+@media(max-height:490px){#hud.touch #tools{width:clamp(184px,31%,270px);right:var(--edge);max-height:calc(100% - var(--base) - 124px);padding:3px}#hud.touch #buttons{gap:4px;margin:0}#hud.touch #buttons button{min-height:44px}#sheet:has(#apply){display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:auto repeat(4,46px) auto;column-gap:20px;max-height:96dvh;padding:8px 14px}#sheet:has(#apply) h2,#sheet:has(#apply) #choices{grid-column:1/-1;margin:0}#sheet:has(#apply) label{margin:0}#sheet:has(#apply) label:nth-of-type(-n+4){grid-column:1}#sheet:has(#apply) label:nth-of-type(5){grid-area:2/2}#sheet:has(#apply) label:nth-of-type(6){grid-area:3/2}#sheet:has(#apply) label:nth-of-type(7){grid-area:4/2}#sheet:has(#apply) label:nth-of-type(8){grid-area:5/2}#panel{padding-left:var(--west);padding-right:var(--edge)}}
+</style><canvas id=view></canvas><div id=vignette></div><div id=hud hidden><div id=top><span id=clock></span><button id=back>돌아가기</button><button id=book>사진첩</button><button id=pause>메뉴</button></div><div id=point></div><div id=joy><div id=thumb></div></div><button id=center>수평</button><button id=act class=gold></button><div id=tools></div></div><div id=msg></div><div id=panel class=home><div id=sheet>빈 객실을 여는 중…</div></div><div id=flash></div><script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
  * @license
  * Copyright 2010-2023 Three.js Authors
@@ -31,13 +39,13 @@ float warm=exp(-.26*a*a);c*=vec3(.93,1.,1.11)+vec3(.39,.21,.08)*warm;c+=vec3(.22
 if(pos.z<.055){float d=min(length((pos.xy-vec2(4.,-6.))*vec2(1.,1.4)),length((pos.xy-vec2(9.,-6.))*vec2(1.,1.4)));c*=.42+.58*smoothstep(.2,1.6,d);}
 c=mix(c,vec3(.05,.11,.15),min(.24,h*.011));gl_FragColor=vec4(c,1.);}`,clipping:true});
 const glass=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{picture:{value:rt.texture}},vertexShader:`varying vec4 screen;void main(){screen=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position=screen;}`,fragmentShader:`uniform sampler2D picture;varying vec4 screen;void main(){vec2 uv=screen.xy/screen.w*.5+.5;vec3 c=texture2D(picture,vec2(1.-uv.x,uv.y)).rgb;gl_FragColor=vec4(c*vec3(.66,.81,.85)+vec3(.035,.1,.12),1.);}`});
-const key='empty-room.studio.01',fresh=()=>({px:6,py:9.15,yaw:0,pitch:.045,x:6,q:[4,2],down:false,ms:0,tip:0,focus:15,win:false});let s=fresh(),opt={sound:true,speed:3,sens:1,fov:65,reduce:false},best=0,ui='start',mode='',dirty=true,active='',audio,prev=0,moving=null,drag=null,pad=null,joy=[0,0],keys=new Set(),notice=0,saveAt=0,ready=false,started=false;
+const key='empty-room.studio.01',fresh=()=>({px:6,py:9.15,yaw:0,pitch:.045,x:6,q:[4,2],down:false,ms:0,tip:0,focus:15,win:false});let s=fresh(),opt={sound:true,speed:3,sens:1,horizontal:1,vertical:1,flipX:false,flipY:false,fov:65,reduce:false},best=0,ui='start',mode='',dirty=true,active='',audio,prev=0,moving=null,drag=null,pad=null,joy=[0,0],keys=new Set(),notice=0,saveAt=0,ready=false,started=false;
 const clamp=(x,a,b)=>Math.max(a,Math.min(x,b)),mix=(a,b,t)=>a+(b-a)*t,tm=n=>String(Math.floor(n/60000)).padStart(2,'0')+':'+String(Math.floor(n/1000)%60).padStart(2,'0');
 function save(){try{localStorage.setItem(key,JSON.stringify({s,opt,best,started}))}catch{}}
 function audioOn(){try{audio??=new AudioContext();audio.resume()}catch{}}
 function tone(hz=480,t=.14){if(!opt.sound||!audio)return;let g=audio.createGain(),o=audio.createOscillator();o.frequency.value=hz;g.gain.value=.035;g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+t);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+t)}
 function say(t,delay=3000){$('msg').textContent=t;notice=performance.now()+delay}
-function stop(){keys.clear();drag=pad=null;joy=[0,0];$('thumb').style.transform=''}
+function stop(){keys.clear();drag=pad=null;joy=[0,0];$('joy').style.transform='';$('thumb').style.transform=''}
 function resize(){let a=innerWidth/innerHeight;cam.aspect=a;gl.setPixelRatio(Math.min(devicePixelRatio,1.65,Math.sqrt(1650000/(innerWidth*innerHeight))));gl.setSize(innerWidth,innerHeight,false);dirty=true}
 function place(x=s.x,o=s.q[0],i=s.q[1],v=+s.down){
  let hide=Math.max(0,v*1.7-.64);m.Carriage.position.set(x-6,0,-hide);m.Outer.position.set(x,-2.01,.52-hide);m.Inner.position.set(x,-2.064,.52-hide);m.Outer.rotation.y=(o-4)*Math.PI/4;m.Inner.rotation.y=(i-2)*Math.PI/4;
@@ -57,9 +65,15 @@ function draw(){let ratio=cam.aspect,tall=ratio<.8,wide=innerHeight<490,shift=wi
 }
 function add(parent,id,t,fn,hot=false){let a=document.createElement('button');a.id=id;a.className=hot?'gold':'';a.textContent=t;a.onclick=()=>{audioOn();if(!moving)fn()};parent.append(a);return a}
 function show(tag,body,buttons){stop();ui=tag;say('');$('panel').hidden=false;$('panel').className=tag==='start'?'home':'';$('hud').hidden=true;let el=$('sheet');el.innerHTML=body+'<div class=buttons id=choices></div>';buttons.forEach(([id,label,f],i)=>add($('choices'),id,label,f,!i));el.scrollTop=0;save()}
-function menu(){let live=started&&!s.win;show('start',`<small>CASINO　 /　 CHAPTER 01</small><h1>빈 객실</h1><b class=amber>두 판을 본 사람</b><p>골목에서 본 위층 창가에 사람이 있었다. 그런데 홀 안에는 계단이 없다.</p><p>폐장 직전, 섬광이 한 번 터졌다. 누가 이 사진을 찍었을까?</p><p id=guide>WASD로 이동 · 드래그로 시선 이동 · E로 조사<br>터치 화면은 왼쪽 스틱과 오른쪽 드래그</p>${best?'<p>최단 기록　'+tm(best)+'</p>':''}`,[['start',live?'이어하기　'+tm(s.ms):'홀에 들어가기',()=>{if(live)return resume();newGame()}],['settings','설정',settings],...(live?[['restart','처음부터',resetAsk]]:[])])}
+function menu(){let live=started&&!s.win;show('start',`<small>CASINO　 /　 01 · 터치 1.1</small><h1>빈 객실</h1><b class=amber>두 판을 본 사람</b><p>골목에서 본 위층 창가에 사람이 있었다. 그런데 홀 안에는 계단이 없다.</p><p>폐장 직전, 섬광이 한 번 터졌다. 누가 이 사진을 찍었을까?</p><p id=guide>${touchUI()?'왼쪽 아래를 밀어 이동 · 오른쪽을 쓸어 시점 회전<br>오른쪽 아래에서 조사 · 수평으로 시선 높이 복원':'WASD로 이동 · 드래그로 시선 이동 · E로 조사'}</p>${best?'<p>최단 기록　'+tm(best)+'</p>':''}`,[['start',live?'이어하기　'+tm(s.ms):'홀에 들어가기',()=>{if(live)return resume();newGame()}],['settings','설정',settings],...(live?[['restart','처음부터',resetAsk]]:[])])}
 function resetAsk(){show('ask','<h2>처음부터 다시 할까요?</h2><p>진행 중인 기록만 지워집니다. 최단 기록은 남습니다.</p>',[['cancel','취소',menu],['confirm','다시 시작',newGame]])}
-function settings(){show('settings',`<h2>설정</h2>${[['speed','걷기 속도',1.6,4,.1],['sens','시선 감도',.4,2,.1],['fov','시야각',48,84,1]].map(([k,l,a,b,t])=>`<label>${l}<input id=${k} type=range min=${a} max=${b} step=${t} value=${opt[k]}></label>`).join('')}<label>효과음<input type=checkbox id=sound ${opt.sound?'checked':''}></label><label>움직임 줄이기<input type=checkbox id=reduce ${opt.reduce?'checked':''}></label>`,[['apply','적용',()=>{for(let k of ['speed','sens','fov'])opt[k]=+$ (k).value;for(let k of ['sound','reduce'])opt[k]=$(k).checked;dirty=true;menu()}]])}
+function settings(){
+ const sliders=[...(touchUI()?[['horizontal','좌우 감도',.3,2,.1],['vertical','상하 감도',0,2,.1]]:[['sens','시선 감도',.4,2,.1]]),['speed','걷기 속도',1.6,4,.1],['fov','시야각',48,84,1]];
+ const toggles=[...(touchUI()?[['flipX','좌우 반전'],['flipY','상하 반전']]:[]),['sound','효과음'],['reduce','움직임 줄이기']];
+ show('settings',`<h2>조작 설정</h2>${sliders.map(([k,l,a,b,t])=>`<label>${l}<output id=${k}Val>${opt[k]}</output><input id=${k} type=range min=${a} max=${b} step=${t} value=${opt[k]}></label>`).join('')}${toggles.map(([k,l])=>`<label>${l}<input type=checkbox id=${k} ${opt[k]?'checked':''}></label>`).join('')}`,[['apply','적용',()=>{for(let [k] of sliders)opt[k]=+$(k).value;for(let [k] of toggles)opt[k]=$(k).checked;dirty=true;menu()}],['defaults','기본값',()=>{for(let [k] of sliders)$(k+'Val').value=$(k).value=({speed:3,fov:65})[k]||1;for(let [k] of toggles)$(k).checked=k==='sound'}]]);
+ for(let [k] of sliders)$(k).oninput=()=>$(k+'Val').value=$(k).value;
+}
+
 function resume(){ui='';$('panel').hidden=true;$('hud').hidden=false;dirty=true;controls();save()}
 function newGame(){s=fresh();mode='';started=true;place();if(!opt.reduce){$('flash').style.opacity=.82;setTimeout(()=>$('flash').style.opacity=0,140)}tone(880);resume();album()}
 function album(){let hints=['두 패의 찢어진 곳과 칩이 쌓인 쪽을 비교해 보자.','사진의 오른쪽은 동쪽 탁자가 아니다. 거울의 금이 어디를 지나갈까?','도면에서 서쪽 탁자를 거울 너머 같은 거리로 옮겨 보자. 깨진 자리를 지나도록 선을 긋는다.','룰렛의 두 홈을 동시에 맨 위로 보낸다. 두 손잡이를 같은 횟수만큼 돌려 보자.','큰 손잡이와 작은 손잡이를 각각 시계 방향으로 두 칸 돌리면 된다.'];show('photo',`<div class="buttons row" id=tabs></div><small>23 : 59　 /　 마지막 사진 · 두 부분 확대</small><h2>한 장의 사진, 두 개의 패</h2><img class=photo src="${photo}"><p>사진이 나온 뒤에도 두 탁자의 패는 그대로다. 사진을 보낸 사람을 찾아 위층으로 올라가자.</p><p id=guide>탁자와 동쪽 거울을 가까이에서 살필 수 있다. 바닥 레일 위의 단상에는 손잡이가 달려 있다.</p>${hints.slice(0,s.tip).map(v=>'<p class=amber>'+v+'</p>').join('')}`,[['closePhoto','덮기',resume],...(s.tip<hints.length?[['hint','힌트 한 단계',()=>{s.tip++;album();$('sheet').scrollTop=9999}]]:[])]);add($('tabs'),'return','돌아가기',resume);add($('tabs'),'map','객장 도면',plan,true)}
@@ -75,10 +89,10 @@ function target(){let {px:x,py:y}=s;
  if(!s.down&&Math.abs(x-s.x)<1.85&&y<3.98&&y>1.9)return 'rail';
  if(x>10.22&&y<4.8)return 'glass';
  if(Math.hypot(x-4,y-6)<2.17)return 'west';if(Math.hypot(x-9,y-6)<2.17)return 'east';return ''}
-function updateTarget(){active=target();$('act').hidden=!!mode||!active;$('act').textContent=titles[active]||''}
-function controls(){let bar=$('tools');bar.replaceChildren();$('back').hidden=!mode;$('joy').hidden=!!mode||!matchMedia('(pointer:coarse)').matches&&!navigator.maxTouchPoints;$('point').hidden=!!mode;updateTarget();if(!mode)return;
+function updateTarget(){active=target();const b=$('act'),text=titles[active]||'조사';b.hidden=!!mode||(!touchUI()&&!active);b.disabled=!active||!!moving;if(b.textContent!==text)b.textContent=text}
+function controls(){let bar=$('tools');bar.replaceChildren();$('hud').querySelector(':scope>.primary')?.remove();$('hud').classList.toggle('touch',touchUI());$('center').hidden=!!mode||!touchUI();$('back').hidden=!mode;$('joy').hidden=!!mode||!matchMedia('(pointer:coarse)').matches&&!navigator.maxTouchPoints;$('point').hidden=!!mode;updateTarget();if(!mode)return;
  let msg={rail:'단상을 벽화 앞으로 밀고 룰렛의 빗장을 살피세요.',gear:'두 홈이 위쪽 빗장에 맞아야 계단이 펼쳐집니다.',west:'패의 가장자리와 칩이 쌓인 쪽을 살펴보세요.',east:'동쪽 패는 처음부터 뒤집힌 적이 없다.',glass:'거울의 금은 북쪽 벽에서 두 칸 떨어진 자리에 있다.',booth:'카메라에 남은 필름 한 장. 거울에 비친 패에 초점을 맞춰 보자.'};
- bar.innerHTML=`<small>${msg[mode]}</small><div id=buttons class=buttons></div>`;const btn=(id,l,fn,hot=false)=>add($('buttons'),id,l,fn,hot);
+ bar.innerHTML=`<small>${msg[mode]}</small><div id=buttons class=buttons></div>`;const btn=(id,l,fn,hot=false)=>{let fixed=hot&&touchUI(),b=add($(fixed?'hud':'buttons'),id,l,fn,hot);if(fixed)b.classList.add('primary');return b};
  if(mode==='rail'){
   btn('left','← 왼쪽',()=>push(-2)).disabled=s.x===2;btn('right','오른쪽 →',()=>push(2)).disabled=s.x===10;btn('gear','룰렛 살피기',()=>inspect('gear'),true)
  }else if(mode==='gear'){
@@ -91,7 +105,8 @@ function focus(d){s.focus=clamp(s.focus+d,13,23);controls();tone(310);save()}
 function develop(){if(point(24-s.focus,2)!==s.x)return say('반사된 패의 윤곽이 겹치지 않는다. 도면과 초점 거리를 비교해 보자.');s.win=true;best=best?Math.min(s.ms,best):s.ms;tone(872,.48);save();show('end',`<small>CHAPTER 01　 /　 END</small><h2>빈 객실</h2><img class=photo src="${photo}"><p>패는 하나였다. 아무도 없는 방에서 카메라는 거울을 통해 서쪽 판을 두 번 담고 있었다.</p><p>필름 끝은 벽 너머 감시 회랑으로 이어진다.</p><b>도착 기록　${tm(s.ms)}　·　최단　${tm(best)}</b><p id=guide>첫 번째 스테이지가 끝났습니다.</p>`,[['again','다시 하기',newGame],['home','처음으로',menu]])}
 function inspect(k){stop();mode=k;dirty=true;controls();say('');save()}
 function exitMode(){inspect(mode==='gear'?'rail':'')}
-function movePart(ms,update,done){stop();moving={start:performance.now(),ms:opt.reduce?1:ms,update,done}}
+function lockControls(lock){for(const b of $('hud').querySelectorAll('button')){if(lock&&!b.disabled){b.dataset.busy='1';b.disabled=true}else if(!lock&&b.dataset.busy){delete b.dataset.busy;b.disabled=false}}}
+function movePart(ms,update,done){stop();lockControls(true);moving={start:performance.now(),ms:opt.reduce?1:ms,update,done}}
 function push(d){const x=s.x;if(x+d<2||x+d>10)return;tone(170,.35);movePart(590,t=>place(x+d*t),()=>{s.x=x+d;s.px=s.x;s.py=2.92;s.yaw=0;s.pitch=.02;controls();tone(235);save()})}
 function wheel(k,n){const q=s.q;tone(k?560:320);movePart(315,t=>place(s.x,q[0]+n*t,q[1]+n*t*(k?-2:1)),()=>{s.q=change(q,k,n);save();tone(195,.08)})}
 function deploy(){if(!fit(s.q)){tone(116);return say('빗장이 고리 가장자리에 걸렸다.')}tone(212,.45);s.px=s.x;s.py=4.4;s.pitch=.14;s.yaw=0;inspect('');movePart(1550,t=>place(s.x,0,0,t),()=>{s.down=true;tone(130,.4);say('계단이 멈췄다. 아래쪽에서 다시 접을 수 있다.');save()})}
@@ -100,17 +115,52 @@ function act(){if(ui||moving||mode)return;let t=target();if(t==='fold')fold();el
 function pathStep(dx,dy){let a=s.px,b=s.py,h=level(a,b,s);if(walk(a+dx,b,s)&&Math.abs(level(a+dx,b,s)-h)<.14)s.px+=dx;if(walk(s.px,b+dy,s)&&Math.abs(level(s.px,b+dy,s)-h)<.14)s.py+=dy;dirty=true}
 function loop(now){requestAnimationFrame(loop);let dt=clamp((now-prev)/1000,0,.082);prev=now;if($('msg').textContent&&now>notice)say('');if(ui)return;
  s.ms+=dt*1000;$('clock').textContent=tm(s.ms);
- if(moving){let t=Math.min(1,(now-moving.start)/moving.ms);moving.update(t*t*(3-2*t));if(t===1){let done=moving.done;moving=null;done();place()}}
+ if(moving){let t=Math.min(1,(now-moving.start)/moving.ms);moving.update(t*t*(3-2*t));if(t===1){let done=moving.done;moving=null;lockControls(false);done();place();updateTarget()}}
  else if(!mode){let a=joy[0]+keys.has('KeyD')-keys.has('KeyA'),b=joy[1]+keys.has('KeyW')-keys.has('KeyS');let yaw=keys.has('ArrowRight')-keys.has('ArrowLeft'),tilt=keys.has('ArrowUp')-keys.has('ArrowDown');if(yaw||tilt){s.yaw+=yaw*dt*1.9;s.pitch=clamp(s.pitch+tilt*dt,-1.15,1.1);dirty=true}
  if(a||b){const v=dt*opt.speed/Math.max(1,Math.hypot(a,b))/4;for(let j=0;j<4;j++)pathStep((a*Math.cos(s.yaw)+b*Math.sin(s.yaw))*v,(a*Math.sin(s.yaw)-b*Math.cos(s.yaw))*v)}
  updateTarget();if(now>saveAt){save();saveAt=now+1700}}
  if(dirty)draw()}
+$('center').onclick=()=>{if(!moving&&!mode){stop();s.pitch=.045;dirty=true;save()}};
 $('act').onclick=()=>{audioOn();act()};$('back').onclick=()=>{if(!moving)exitMode()};$('pause').onclick=()=>{if(!moving)menu()};$('book').onclick=()=>{if(!moving)album()};
 window.onkeydown=e=>{if(!ready||moving||e.repeat)return;if(e.code==='Escape'){if(['photo','plan'].includes(ui))resume();else if(ui==='start'&&started&&!s.win)resume();else if(!ui)mode?exitMode():menu();return}if(ui)return;if(e.code==='KeyE')act();else if(e.code==='KeyF')album();else keys.add(e.code)};window.onkeyup=e=>keys.delete(e.code);
-$('hud').onpointerdown=e=>{if(moving||mode||e.target.closest('button'))return;let j=e.target.closest('#joy');$('hud').setPointerCapture(e.pointerId);if(j){let r=j.getBoundingClientRect();pad={id:e.pointerId,x:r.left+53,y:r.top+53}}else drag={id:e.pointerId,x:e.clientX,y:e.clientY}};
-$('hud').onpointermove=e=>{if(pad?.id===e.pointerId){let dx=e.clientX-pad.x,dy=e.clientY-pad.y,l=Math.max(37,Math.hypot(dx,dy));joy=[dx/l,-dy/l];$('thumb').style.transform=`translate(${joy[0]*35}px,${-joy[1]*35}px)`}else if(drag?.id===e.pointerId){s.yaw-=(e.clientX-drag.x)*.005*opt.sens;s.pitch=clamp(s.pitch+(e.clientY-drag.y)*.004*opt.sens,-1.14,1.1);drag.x=e.clientX;drag.y=e.clientY;dirty=true}};
-$('hud').onpointerup=$('hud').onpointercancel=e=>{if(pad?.id===e.pointerId){joy=[0,0];pad=null;$('thumb').style.transform=''}if(drag?.id===e.pointerId)drag=null};window.onblur=stop;window.onpagehide=()=>{if(ready)save()};document.onvisibilitychange=()=>{if(document.hidden&&ready&&!ui&&!moving)menu()};window.onresize=resize;
+const touchUI=()=>matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
+function stick(dx,dy){
+ const r=Math.hypot(dx,dy),speed=clamp((r-5)/36,0,1),scale=speed/Math.max(1,r);
+ joy=[dx*scale,-dy*scale];$('thumb').style.transform=`translate(${joy[0]*32}px,${-joy[1]*32}px)`;
+}
+$('hud').onpointerdown=e=>{
+ if(ui||moving||mode||e.target.closest('button'))return;
+ const x=e.clientX,y=e.clientY,touch=e.pointerType!=='mouse',onPad=e.target.closest('#joy');
+ if(onPad||(touch&&x<innerWidth*.45&&y>innerHeight*.5)){
+  if(pad)return;
+  const r=$('joy').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  pad={id:e.pointerId,x:onPad?cx:x,y:onPad?cy:y};
+  $('joy').style.transform=`translate(${pad.x-cx}px,${pad.y-cy}px)`;stick(x-pad.x,y-pad.y);
+ }else{
+  if(drag)return;drag={id:e.pointerId,x,y,touch,started:!touch};
+ }
+ $('hud').setPointerCapture(e.pointerId);
+};
+$('hud').onpointermove=e=>{
+ if(pad?.id===e.pointerId)return stick(e.clientX-pad.x,e.clientY-pad.y);
+ if(drag?.id!==e.pointerId)return;
+ let dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(!drag.started){const r=Math.hypot(dx,dy);if(r<=4)return;dx*=1-4/r;dy*=1-4/r;drag.started=true}
+ drag.x=e.clientX;drag.y=e.clientY;
+ if(drag.touch){
+  const gain=390/clamp(Math.min(innerWidth,innerHeight),350,530);
+  const trim=(v,u)=>Math.sign(v)*Math.max(0,Math.abs(v)-Math.abs(u)*.14);
+  s.yaw+=trim(dx,dy)*gain*.0037*opt.horizontal*(opt.flipX?-1:1);
+  s.pitch=clamp(s.pitch-trim(dy,dx)*gain*.0024*opt.vertical*(opt.flipY?-1:1),-1.14,1.1);
+ }else{s.yaw-=dx*.005*opt.sens;s.pitch=clamp(s.pitch+dy*.004*opt.sens,-1.14,1.1)}
+ dirty=true;
+};
+$('hud').onlostpointercapture=$('hud').onpointerup=$('hud').onpointercancel=e=>{
+ if(pad?.id===e.pointerId){pad=null;stick(0,0);$('joy').style.transform=''}
+ if(drag?.id===e.pointerId)drag=null;
+};
+window.onblur=stop;window.onpagehide=()=>{if(ready)save()};document.onvisibilitychange=()=>{if(document.hidden&&ready&&!ui&&!moving)menu()};window.onresize=()=>{stop();resize()};
 async function init(){let bytes=Uint8Array.from(atob(packed),c=>c.charCodeAt(0));let data=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),v=new DataView(data);for(let j=0;j<data.byteLength;){let name=new TextDecoder().decode(new Uint8Array(data,j,16)).replace(/\0/g,''),n=v.getUint32(j+16,true)/9;j+=20;let p=new Float32Array(n*3),c=new Uint8Array(n*3);for(let k=0;k<n;k++,j+=9)for(let h=0;h<3;h++){p[3*k+h]=v.getInt16(j+h*2,true)/1200;c[3*k+h]=v.getUint8(j+6+h)}let geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(p,3));geo.setAttribute('color',new T.BufferAttribute(c,3,true));let mesh=m[name]=new T.Mesh(geo,name==='Mirror'?glass:mat);scene.add(mesh)}
- try{let t=JSON.parse(localStorage.getItem(key));if(t?.s&&walk(t.s.px,t.s.py,t.s)){s=t.s;started=t.started;best=t.best;opt=t.opt}}catch{}resize();place();draw();ready=true;menu();requestAnimationFrame(loop)}
+ try{let t=JSON.parse(localStorage.getItem(key));if(t?.s&&walk(t.s.px,t.s.py,t.s)){s=t.s;started=t.started;best=t.best;opt={...opt,...t.opt}}}catch{}resize();place();draw();ready=true;menu();requestAnimationFrame(loop)}
 init().catch(e=>{$('sheet').textContent='게임을 불러오지 못했습니다. Chrome에서 다시 열어 주세요. '+e.message;console.error(e)})
 </script></html>
