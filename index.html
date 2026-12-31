@@ -32,7 +32,7 @@
 #screen #more button#inspect{color:#b4f8e8}#screen.scoped #more button#inspect{color:#163343;background:#a7e6d9}
 @media(max-width:650px){#screen #more button{padding:5px 10px}#screen.busy #actions:not(.expanded) #more{max-width:174px}#screen.busy #actions:not(.expanded){max-width:54%}#screen.busy #actions.expanded #more{max-width:100%}#screen.busy #actions.expanded{max-width:calc(100vw - 14px)}}
 </style><body><div id="walk"></div><div id="screen" hidden><button id="chart" aria-label="지도"><svg viewBox="0 0 22 22"><path d="M2 5l6-3 6 3 6-3v15l-6 3-6-3-6 3zM8 2v15M14 5v15"/></svg>지도</button><button id="help" aria-label="힌트와 기록"><svg viewBox="0 0 22 22"><path d="M6 17V3q0-1 1-1h11v18H7a2 2 0 0 1 0-4h11M9 6h6M9 9h4"/></svg>힌트</button><div id="top" hidden><b id="goal"></b><span id="state"></span></div><div id="dot"></div><div id="move"><button data-k="w">↑</button><button data-k="a">←</button><button data-k="s">↓</button><button data-k="d">→</button></div><div id="actions"><div id="more"><button id="toggle" aria-pressed="false" hidden>버튼 조작</button><button id="inspect" hidden>전체 보기</button><button id="undo" hidden>한 수 취소</button></div><div id="choices" hidden></div></div><div id="ping" hidden></div></div>
-<div id="veil"><article><small>물안개 등대 / 마지막 배 · v0.1</small><h1 id="title">적동 선창</h1><p id="brief">마지막 구명정이 아직 선창에 묶여 있다.<br>폭풍에 끊긴 길을 다시 잇고 배에 올라야 한다.</p><p id="intro">WASD나 왼쪽 아래 방향키로 이동하고 화면을 끌어 둘러보세요. 가까이서 빛나는 부품을 누르거나 가운데 점을 맞추고 E를 누르세요. 길을 잃으면 지도(M), 막히면 힌트(H)를 열어 보세요.</p><footer><button class="hot" id="enter">갑판으로</button><button id="restart" hidden>처음부터 하기</button></footer></article></div>
+<div id="veil"><article><small>물안개 등대 / 마지막 배 · 정식판 v0.1</small><h1 id="title">적동 선창</h1><p id="brief">마지막 구명정이 아직 선창에 묶여 있다.<br>폭풍에 끊긴 길을 다시 잇고 배에 올라야 한다.</p><p id="intro">WASD나 왼쪽 아래 방향키로 걷고 화면을 끌어 둘러보세요. 옥색 표시가 있는 부품을 누르거나 조준한 뒤 E를 누르세요. 전체 보기(V)에서는 표시 없이 부품을 직접 누르세요. 지도(M) · 힌트(H)</p><footer><button class="hot" id="enter">갑판으로</button><button id="restart" hidden>처음부터 하기</button></footer></article></div>
 <div id="atlas" hidden><article role="dialog" aria-modal="true" aria-label="선창 지도">
 <header><strong>선창 지도</strong><span id="placeName"></span></header>
 <div id="chartBody"><svg id="chartMap" viewBox="0 0 352 252" aria-label="위가 북쪽입니다. 삼각형은 내 위치와 바라보는 방향입니다." role="img">
@@ -429,7 +429,8 @@ const lightLabel=()=>$('brightness').textContent='밝기 · '+['기본','밝게'
 $('brightness').onclick=()=>{s.light=(s.light+1)%3;lightLabel();dirty=true;store();update(0)};
 const done=k=>g.solved(s,k),row=k=>jobs[k].states[s.j[k]],loc=()=>g.where(s.x,s.z),limit=(v,a,b)=>Math.min(b,Math.max(a,v));
 function store(){try{s.reduced=reduce;localStorage.setItem(KEY,JSON.stringify(s))}catch{storage=false}moved=false}
-function ping(msg){$('ping').hidden=false;$('ping').textContent=msg;until=performance.now()+2600}
+let aimPrompt=false;
+function ping(msg,aim=false){aimPrompt=aim;$('ping').hidden=false;$('ping').textContent=msg;until=performance.now()+2600}
 // Some touch browsers skip the synthesized click immediately after a look drag.
 // Release once inside the original control; keep mouse and keyboard native.
 const pressed=new Map();let releaseTime=-Infinity;
@@ -452,7 +453,9 @@ function resetKeys(){pressed.clear();held.clear();drag=null;for(let b of documen
 const front=new T.OrthographicCamera(-1,1,1,-1,.1,3.62);
 let overview=false,viewcam=cam;
 function frame(on){
- overview=!!(on&&active>=0&&active<4);viewcam=overview?front:cam;
+ const next=!!(on&&active>=0&&active<4);
+ if(aimPrompt&&overview!==next)$('ping').hidden=true;
+ overview=next;viewcam=overview?front:cam;
  $('inspect').textContent=overview?'시점 복귀':'전체 보기';$('screen').classList.toggle('scoped',overview);dirty=true;
  if(!overview)return;front.layers.set(active+1);
  const [x,z,a]=stations[active],aspect=innerWidth/innerHeight,hw=active===3?Math.max(1.54,1.94*aspect):Math.max(2.45,2.455*aspect);
@@ -463,7 +466,7 @@ function frame(on){
 $('inspect').onclick=()=>{frame(!overview);update(0)};
 function menu(){playing=false;resetKeys();$('screen').hidden=true;$('veil').hidden=false;$('restart').hidden=!saved&&!s.end;if(s.end){$('title').textContent='출항';$('brief').textContent=done(0)?'계류 밧줄을 풀었다. 구명정에 실은 구호품도 무사하다.':'계류 밧줄을 풀었다. 배가 안개 속 선창을 벗어났다.';$('intro').textContent='적동 선창  /  탈출 성공';$('restart').hidden=true;$('enter').textContent='다시 시작'}else if(saved)$('enter').textContent='이어하기';if(!storage&&!s.end)$('intro').textContent+=' 이 창에서만 진행할 수 있어요.'}
 function begin(fresh){frame(false);$('ping').hidden=true;if(fresh){s={...g.start(),seen:[false,false,false,false],light:s.light};initialFrame=true;store()}$('veil').hidden=true;$('screen').hidden=false;playing=true;dirty=true;shown='';last=performance.now();update(0)}
-$('enter').onclick=()=>begin(s.end);$('restart').onclick=()=>{if(confirmReset)begin(true);else{confirmReset=true;$('restart').textContent='시험판 기록 지우기'}};
+$('enter').onclick=()=>begin(s.end);$('restart').onclick=()=>{if(confirmReset)begin(true);else{confirmReset=true;$('restart').textContent='기록 지우기'}};
 function nearby(){let a=loc();if(a==='구명정')return Math.cos(s.yaw)>.2&&s.pitch<.52?5:-1;if(Math.abs(s.pitch)>1.02)return -1;
  const dx=-Math.sin(s.yaw),dz=-Math.cos(s.yaw);let best=-1,score=.61;
  for(let [k,[x,z]] of [...stations,[-4,2]].entries()){
@@ -567,8 +570,15 @@ $('reduced').onclick=()=>{reduce=!reduce;store();$('reduced').textContent=reduce
 function back(){if($('memo').hidden)return;$('memo').hidden=true;playing=true;last=performance.now();dirty=true}
 $('help').onclick=journal;$('back').onclick=back;
 
+function useCenter(){
+ const n=hitPart(innerWidth/2,innerHeight/2,active);
+ if(n!=null||active>=4)return act(n??0);
+ if(active<0)return ping('장치를 가까이에서 바라보세요.',true);
+ if(!alive(active))return ping(cue(active)[1]);
+ ping(overview?'전체 보기에서는 부품을 직접 누르세요.':'옥색 표시가 있는 부품에 가운데 점을 맞추세요.',true);
+}
 function aim(dx,dy){pointerAim=null;if(overview)frame(false);s.yaw-=dx;s.pitch=limit(s.pitch-dy,-1.14,1.02);dirty=moved=true}
-addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(e.repeat&&['h','m','escape'].includes(k))return;if(!playing){if(k==='m'||k==='escape')fold();if(k==='h'||k==='escape')back();return}if(k==='m'){chart();return}if(k.startsWith('arrow'))e.preventDefault();held.add(k);if(e.repeat)return;if(k==='v'||(overview&&k==='escape')){frame(!overview);return}if(k==='b'&&!$('toggle').hidden)setControls(!controls);if(k==='z')undo();if(k==='h'||k==='escape')journal();if(k==='e'){const n=hitPart(innerWidth/2,innerHeight/2,active);if(n!=null||active>=4)act(n??0);else ping('빛나는 부품을 겨누거나 버튼 조작을 열어 보세요.')}if(/^[1-6]$/.test(k))$('act'+(Number(k)-1))?.click()});addEventListener('keyup',e=>held.delete(e.key.toLowerCase()));
+addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(e.repeat&&['h','m','escape'].includes(k))return;if(!playing){if(k==='m'||k==='escape')fold();if(k==='h'||k==='escape')back();return}if(k==='m'){chart();return}if(k.startsWith('arrow'))e.preventDefault();held.add(k);if(e.repeat)return;if(k==='v'||(overview&&k==='escape')){frame(!overview);return}if(k==='b'&&!$('toggle').hidden)setControls(!controls);if(k==='z')undo();if(k==='h'||k==='escape')journal();if(k==='e')useCenter();if(/^[1-6]$/.test(k))$('act'+(Number(k)-1))?.click()});addEventListener('keyup',e=>held.delete(e.key.toLowerCase()));
 for(let b of $('move').children){let k=b.dataset.k;b.onpointerdown=e=>{e.preventDefault();held.add(k);b.setPointerCapture(e.pointerId);b.classList.add('pressed')};b.onlostpointercapture=b.onpointercancel=b.onpointerup=()=>{held.delete(k);b.classList.remove('pressed')}}
 const c=renderer.domElement;c.onpointerdown=e=>{if(!playing||drag)return;c.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,d:0}};
 c.onpointerleave=()=>{if(pointerAim){pointerAim=null;dirty=true}};
